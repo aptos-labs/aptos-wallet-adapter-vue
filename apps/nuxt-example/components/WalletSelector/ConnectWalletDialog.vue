@@ -3,7 +3,7 @@ import { Ref, toRefs, watch, unref } from "vue";
 import {
   AdapterWallet,
   AdapterNotDetectedWallet,
-  getAptosConnectWallets,
+  getPetraWebWallets,
   partitionWallets,
   AptosPrivacyPolicy,
 } from "@aptos-labs/wallet-adapter-vue";
@@ -23,7 +23,7 @@ const props = defineProps<Props>();
 const { wallets } = toRefs(props);
 const emit = defineEmits(["close", "connect"]);
 const walletsForConnect = ref({
-  aptosConnectWallets: [] as AdapterWallet[],
+  petraWebWallets: [] as AdapterWallet[],
   defaultWallets: [] as AdapterWallet[],
   moreWallets: [] as AdapterNotDetectedWallet[],
 });
@@ -31,14 +31,14 @@ const walletsForConnect = ref({
 watch(
   wallets,
   () => {
-    const { aptosConnectWallets, otherWallets } = getAptosConnectWallets(
+    const { petraWebWallets, otherWallets } = getPetraWebWallets(
       wallets.value
     );
 
     const { defaultWallets, moreWallets } = partitionWallets(otherWallets);
 
     walletsForConnect.value = {
-      aptosConnectWallets: unref(aptosConnectWallets),
+      petraWebWallets: unref(petraWebWallets),
       defaultWallets: unref(defaultWallets),
       moreWallets: unref(moreWallets),
     };
@@ -59,12 +59,12 @@ function close() {
     <DialogHeader class="flex flex-col items-center">
       <DialogTitle class="flex flex-col text-center leading-snug">
         <span>Log in or sign up</span>
-        <span>with Social + Aptos Connect</span>
+        <span>with Social + Petra Web</span>
       </DialogTitle>
     </DialogHeader>
     <div class="flex flex-col gap-3 pt-3">
-      <template v-for="wallet in walletsForConnect.aptosConnectWallets">
-        <AptosConnectWalletRow
+      <template v-for="wallet in walletsForConnect.petraWebWallets">
+        <PetraWebWalletRow
           :wallet="wallet"
           @connect="$emit('connect', $event)"
           :onConnect="close"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NetworkInfo, isAptosNetwork } from "@aptos-labs/wallet-adapter-core";
+import { NetworkInfo, isAptosNetwork } from "@aptos-labs/wallet-adapter-vue";
 
 interface TransactionHashProps {
   hash: string;

@@ -1,5 +1,13 @@
 # @aptos-labs/wallet-adapter-vue
 
+## 2.0.0
+
+### Major Changes
+
+- Upgrade `@aptos-labs/wallet-adapter-core` to `^10.1.0` (replacing Aptos Connect with Petra Web, raising transitive peer requirements to `@aptos-labs/ts-sdk` `^7.5.0 || ^8.0.0`, `@aptos-labs/wallet-standard` `^2.0.1`, and Node.js 22+).
+- Removed re-exported Aptos Connect APIs (`APTOS_CONNECT_ACCOUNT_URL`, `APTOS_CONNECT_BASE_URL`, `isAptosConnectWallet`, `getAptosConnectWallets`, `dappConfig.aptosConnect`) in favor of Petra Web equivalents (`PETRA_WEB_ACCOUNT_URL`, `PETRA_WEB_BASE_URL`, `isPetraWebWallet`, `getPetraWebWallets`, `dappConfig.petraWeb`).
+- Skip `autoConnect` for remembered Petra Web wallets with no active session (`accounts.length === 0`) and clear stored wallet name instead of opening a popup without a user gesture.
+
 ## 1.0.1
 
 ### Patch Changes

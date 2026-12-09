@@ -2,7 +2,7 @@
 import { computed, h } from "vue";
 import { aptosClient, isSendableNetwork } from "@/utils";
 import { AccountAddress, parseTypeTag, U64 } from "@aptos-labs/ts-sdk";
-import { InputTransactionData } from "@aptos-labs/wallet-adapter-core";
+import { InputTransactionData } from "@aptos-labs/wallet-adapter-vue";
 import TransactionHash from "~/components/TransactionHash.vue";
 import { useToast } from "~/components/ui/toast";
 const { toast } = useToast();
