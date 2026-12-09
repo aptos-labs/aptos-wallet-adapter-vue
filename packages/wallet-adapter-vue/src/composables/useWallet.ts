@@ -14,6 +14,8 @@ import {
   InputSubmitTransactionData,
   AvailableWallets,
   DappConfig,
+  isPetraWebWallet,
+  removeLocalStorage,
   WalletCore,
   WalletCoreEvents,
 } from "@aptos-labs/wallet-adapter-core";
@@ -373,8 +375,24 @@ export function useWallet(
     autoConnect,
     async (newAutoConnect) => {
       if (newAutoConnect) {
-        if (localStorage.getItem(LOCAL_STORAGE_KEY) && !state.value.connected) {
-          await connect(localStorage.getItem(LOCAL_STORAGE_KEY) as string);
+        const walletName = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (walletName && !state.value.connected) {
+          const selectedWallet = [
+            ...walletCoreInstance.wallets,
+            ...walletCoreInstance.hiddenWallets,
+          ].find((w) => w.name === walletName);
+          if (
+            selectedWallet &&
+            isPetraWebWallet(selectedWallet, false) &&
+            selectedWallet.accounts.length === 0
+          ) {
+            // Petra Web has no session to restore; forget the stored wallet
+            // instead of opening a popup without a user gesture.
+            removeLocalStorage();
+            isConnecting.value = false;
+          } else {
+            await connect(walletName);
+          }
         } else {
           isConnecting.value = false;
         }

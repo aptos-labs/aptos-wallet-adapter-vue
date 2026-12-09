@@ -30,7 +30,7 @@ This is a pnpm monorepo using Turbo for build orchestration.
 
 ### Prerequisites
 
-- Node.js >= 20.0.0
+- Node.js >= 22.0.0
 - pnpm 9.15.5
 
 ### Setup

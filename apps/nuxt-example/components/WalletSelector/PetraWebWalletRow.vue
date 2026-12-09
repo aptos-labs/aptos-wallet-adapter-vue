@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import {
-  AnyAptosWallet,
+  AdapterWallet,
   WalletItem,
   WalletIcon,
   WalletName,
 } from "@aptos-labs/wallet-adapter-vue";
 
 interface Props {
-  wallet: AnyAptosWallet;
+  wallet: AdapterWallet;
   onConnect: () => void;
 }
 
