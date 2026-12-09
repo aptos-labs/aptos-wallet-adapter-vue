@@ -20,7 +20,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aptos-labs/aptos-wallet-adapter-vue.git"
+    "url": "git+https://github.com/aptos-labs/aptos-wallet-adapter-vue.git",
+    "directory": "packages/wallet-adapter-vue"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "homepage": "https://github.com/aptos-labs/aptos-wallet-adapter-vue",
   "bugs": {
