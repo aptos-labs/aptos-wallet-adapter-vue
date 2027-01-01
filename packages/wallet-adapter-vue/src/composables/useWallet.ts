@@ -85,7 +85,7 @@ const initialState: {
 };
 
 const walletCore = shallowRef<WalletCore>();
-const state = ref(initialState);
+const state = ref({ ...initialState });
 const wallets = shallowRef<AdapterWallet[]>([]);
 const hiddenWallets = shallowRef<AdapterWallet[]>([]);
 const notDetectedWallets = shallowRef<AdapterNotDetectedWallet[]>([]);
@@ -351,6 +351,7 @@ export function useWallet(
     walletCore.value = undefined;
     wallets.value = [];
     hiddenWallets.value = [];
+    notDetectedWallets.value = [];
     Object.assign(state.value, initialState);
   });
 

@@ -44,12 +44,15 @@
     "build:bundle": "vite build",
     "build:declarations": "vite build",
     "types": "vue-tsc",
-    "build": "pnpm build:bundle"
+    "build": "pnpm build:bundle",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@aptos-labs/wallet-adapter-core": "^10.1.0"
+    "@aptos-labs/wallet-adapter-core": "^10.3.0"
   },
   "devDependencies": {
+    "@aptos-labs/ts-sdk": "^8.1.0",
+    "@aptos-labs/wallet-standard": "^3.0.0",
     "vite": "7.3.7",
     "vite-plugin-dts": "4.5.4",
     "@vitejs/plugin-vue": "6.0.10",
